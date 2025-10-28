@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Mis Tareas</h2>
+
+<form method="POST" action="{{ url_for('nueva_tarea') }}" class="mb-4">
+    <div class="row g-2">
+        <div class="col-md-4">
+            <input type="text" name="title" class="form-control" placeholder="Título" required>
+        </div>
+        <div class="col-md-6">
+            <input type="text" name="description" class="form-control" placeholder="Descripción">
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Agregar</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Descripción</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for tarea in tareas %}
+        <tr>
+            <td>{{ tarea.title }}</td>
+            <td>{{ tarea.description }}</td>
+            <td>
+                {% if tarea.completed %}
+                    <span class="badge bg-success">Completada</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">Pendiente</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if not tarea.completed %}
+                    <a href="{{ url_for('completar_tarea', id=tarea.id) }}" class="btn btn-sm btn-success">✔</a>
+                {% endif %}
+                <a href="{{ url_for('editar_tarea', id=tarea.id) }}" class="btn btn-sm btn-warning">✏️</a>
+                <a href="{{ url_for('eliminar_tarea', id=tarea.id) }}" class="btn btn-sm btn-danger">🗑</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

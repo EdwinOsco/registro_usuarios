@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Tareas de todos los usuarios</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Descripción</th>
+            <th>Estado</th>
+            <th>Usuario</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for tarea in tareas %}
+        <tr>
+            <td>{{ tarea.title }}</td>
+            <td>{{ tarea.description }}</td>
+            <td>
+                {% if tarea.completed %}
+                    <span class="badge bg-success">Completada</span>
+                {% else %}
+                    <span class="badge bg-secondary">Pendiente</span>
+                {% endif %}
+            </td>
+            <td>{{ tarea.username }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
